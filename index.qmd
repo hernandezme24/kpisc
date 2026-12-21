@@ -1,0 +1,57 @@
+---
+title: "Presentación Interactiva con Documento PDF"
+subtitle: "Quarto + Reveal.js + GitHub Pages"
+author: "Martín Hernández"
+date: "2026-12-20"
+format:
+  revealjs:
+    theme: [dark, styles.css]
+    slide-number: c/t
+    transition: slide
+    hash: true
+    controls: true
+    progress: true
+    center: false
+    width: 1280
+    height: 720
+    embed-resources: false
+---
+
+## Agenda y contexto
+
+- Revisión estructurada del tema principal.
+- Incrustación interactiva del archivo PDF (`docs/documento.pdf`).
+- Alternativas de respaldo para navegadores móviles o bloqueadores de `<iframe>`.
+
+## Documento PDF incrustado
+
+::: {.pdf-toolbar}
+[Abrir PDF en pestaña nueva](docs/documento.pdf){target="_blank" .btn-pdf}
+[Descargar PDF](docs/documento.pdf){download="documento.pdf" .btn-pdf-sec}
+:::
+
+<div class="pdf-frame-wrap">
+  <iframe
+    src="docs/documento.pdf#page=1&view=FitH"
+    title="Visor PDF incrustado"
+    loading="lazy">
+  </iframe>
+</div>
+
+::: {.notes}
+Si el visor no carga en algún navegador corporativo o móvil, usa el botón de pestaña nueva.
+:::
+
+## Ir a una página específica del PDF
+
+Puedes enlazar directamente a una página usando el fragmento `#page=N`:
+
+- [Página 1 — Portada](docs/documento.pdf#page=1){target="_blank"}
+- [Página 3 — Tablas y anexos](docs/documento.pdf#page=3){target="_blank"}
+- [Página 5 — Conclusiones](docs/documento.pdf#page=5){target="_blank"}
+
+## Checklist de publicación
+
+1. Renderizar con `quarto render index.qmd`.
+2. Verificar que `index.html`, `index_files/` y `docs/documento.pdf` estén en el commit.
+3. Activar **GitHub Pages** desde la rama y carpeta configuradas en el repositorio.
